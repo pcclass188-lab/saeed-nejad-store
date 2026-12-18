@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101820">
+  <title>سعید نژاد | فروشگاه دوچرخه و لوازم موتور</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="topbar"><span>فروشگاه اینترنتی سعید نژاد</span><span>خرید مطمئن، انتخاب راحت</span></div>
+    <div class="header-main container">
+      <a class="brand" href="index.html"><span class="brand-mark">SN</span><span>سعید نژاد<small>دوچرخه و لوازم موتور</small></span></a>
+      <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="جست‌وجوی محصول..." aria-label="جست‌وجوی محصول"></label>
+      <button class="share-site-button" id="shareSite" type="button">لینک سایت</button><button class="cart-button" id="cartButton" type="button">سبد خرید <b id="cartCount">۰</b></button>
+    </div>
+    <nav class="nav container">
+      <a href="#bicycles">دوچرخه</a><a href="#motorcycle">لوازم هوندا ۱۲۵ و راپیدو</a><a href="#about">درباره فروشگاه</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-copy">
+        <span class="eyebrow">انتخابی برای مسیرهای بهتر</span>
+        <h1>خرید راحت،<br><em>با خیال آسوده</em></h1>
+        <p>انواع دوچرخه و لوازم موتور را در فروشگاه سعید نژاد ببینید و مشخصات هر محصول را جداگانه بررسی کنید.</p>
+        <a class="primary-link" href="#products">مشاهده محصولات <span>←</span></a>
+      </div>
+      <div class="hero-art" aria-label="تصویر دوچرخه">
+        <img src="images/bike-20.webp" alt="دوچرخه در فضای باز">
+        <div class="hero-tag"><strong>SAEED NEJAD</strong><small>ONLINE STORE</small></div>
+      </div>
+    </section>
+
+    <section class="category-strip container" id="products">
+      <a href="#bicycles"><span class="category-icon">🚲</span><span><b>دوچرخه‌ها</b><small>سایز ۲۰ تا ۲۶</small></span></a>
+      <a href="#motorcycle"><span class="category-icon">⚙</span><span><b>لوازم موتور</b><small>هوندا ۱۲۵ و راپیدو</small></span></a>
+    </section>
+
+    <section class="products-section container" id="bicycles">
+      <div class="section-heading"><div><span class="eyebrow">حرکت رو به جلو</span><h2>دوچرخه‌ها</h2></div><p>برای هر سن و هر مسیر، انتخاب مناسب خودت را پیدا کن.</p></div>
+      <div class="product-grid" id="bicycleGrid"></div>
+    </section>
+
+    <section class="products-section container" id="motorcycle">
+      <div class="section-heading"><div><span class="eyebrow">قطعات و لوازم جانبی</span><h2>لوازم موتور هوندا ۱۲۵ و راپیدو</h2></div><p>مشخصات و تصاویر محصولات را قبل از انتخاب بررسی کن.</p></div>
+      <div class="product-grid" id="motorGrid"></div>
+    </section>
+
+    <section class="about container" id="about">
+      <div><span class="eyebrow">SAEED NEJAD STORE</span><h2>خریدی ساده و شفاف</h2></div>
+      <p>در صفحه اختصاصی هر محصول می‌توانی تصویر بزرگ‌تر، توضیحات و مشخصات را ببینی. لینک همان صفحه را هم می‌توانی برای دیگران بفرستی.</p>
+    </section>
+  </main>
+
+  <footer><div class="container footer-inner"><a class="brand footer-brand" href="index.html"><span class="brand-mark">SN</span><span>سعید نژاد<small>دوچرخه و لوازم موتور</small></span></a><span>© فروشگاه سعید نژاد</span></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
