@@ -18,7 +18,24 @@ function saveCart(cart){localStorage.setItem("saeedNejadCart",JSON.stringify(car
 function updateCartCount(){const count=getCart().reduce((sum,item)=>sum+item.qty,0);const el=document.getElementById("cartCount");if(el)el.textContent=fa(count)}
 function addToCart(id){const cart=getCart();const found=cart.find(x=>x.id===id);if(found)found.qty++;else cart.push({id,qty:1});saveCart(cart);toast("محصول به سبد خرید اضافه شد.")}
 function showCart(){const cart=getCart();if(!cart.length){toast("سبد خرید شما خالی است.");return}const lines=cart.map(item=>{const p=products.find(x=>x.id===item.id);return p?`${p.name} × ${fa(item.qty)}`:""}).filter(Boolean);alert("سبد خرید شما:\n\n"+lines.join("\n")+"\n\nبرای ثبت سفارش، اطلاعات تماس و روش پرداخت باید به سایت اضافه شود.")}
-function card(p){return `<article class="product-card"><a class="product-image" href="product.html?id=${encodeURIComponent(p.id)}"><img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.src='https://placehold.co/800x600/f0f2f3/35434d?text=Product+Photo'"></a><div class="product-info"><span class="product-category">${p.category}</span><h3>${p.name}</h3><div class="product-meta">${p.meta}</div><div class="product-bottom"><span class="price">${p.priceLabel} <small>تومان</small></span><a class="view-button" href="product.html?id=${encodeURIComponent(p.id)}">مشاهده محصول</a></div></div></article>`}
+
+function card(p){
+return `<article class="product-card">
+<a class="product-image" href="product.html?id=${encodeURIComponent(p.id)}">
+<img src="${p.image}" alt="${p.name}" loading="lazy">
+</a>
+<div class="product-info">
+<span class="product-category">${p.category}</span>
+<h3>${p.name}</h3>
+<div class="product-meta">${p.meta}</div>
+<div class="product-bottom">
+<span class="price">${p.priceLabel} <small>تومان</small></span>
+<button class="view-button add-home-cart" data-id="${p.id}" type="button">افزودن به سبد خرید</button>
+</div>
+</div>
+</article>`;
+}
+
 function renderHome(){const bike=document.getElementById("bicycleGrid"),motor=document.getElementById("motorGrid");if(!bike||!motor)return;const draw=(q="")=>{const filtered=products.filter(p=>p.name.includes(q)||p.category.includes(q)||p.meta.includes(q));bike.innerHTML=filtered.filter(p=>p.group==="bicycle").map(card).join("")||'<div class="empty-state">محصولی پیدا نشد.</div>';motor.innerHTML=filtered.filter(p=>p.group==="motor").map(card).join("")||'<div class="empty-state">محصولی پیدا نشد.</div>'};draw();const input=document.getElementById("searchInput");if(input)input.addEventListener("input",()=>draw(input.value.trim()));}
 function renderProduct(){const root=document.getElementById("productDetail");if(!root)return;const id=new URLSearchParams(location.search).get("id");const p=products.find(x=>x.id===id);if(!p){root.innerHTML='<div class="empty-state">این محصول پیدا نشد. <a href="index.html">بازگشت به فروشگاه</a></div>';return}document.title=p.name+" | فروشگاه سعید نژاد";root.innerHTML=`<div class="detail-card"><div class="detail-image-wrap" id="zoomTrigger" title="برای بزرگ‌نمایی تصویر کلیک کنید"><img id="detailImage" src="${p.image}" alt="${p.name}" onerror="this.src='https://placehold.co/1000x800/f0f2f3/35434d?text=Product+Photo'"></div><div class="detail-content"><span class="detail-category">${p.category}</span><h1>${p.name}</h1><div class="detail-price">${p.priceLabel} <small>تومان</small></div><p class="detail-description">${p.description}</p><h2 class="spec-title">مشخصات محصول</h2><ul class="spec-list">${p.specs.map(s=>`<li><span>${s[0]}</span><strong>${s[1]}</strong></li>`).join("")}</ul><div class="detail-actions"><button class="add-button" id="addDetail">افزودن به سبد خرید</button></div></div></div><div class="zoom-overlay" id="zoomOverlay"><img src="${p.image}" alt="${p.name}"></div>`;document.getElementById("addDetail").addEventListener("click",()=>addToCart(p.id));const overlay=document.getElementById("zoomOverlay");document.getElementById("zoomTrigger").addEventListener("click",()=>overlay.classList.add("open"));overlay.addEventListener("click",()=>overlay.classList.remove("open"));}
 async function shareWebsite(){
