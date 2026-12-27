@@ -37,7 +37,34 @@ return `<article class="product-card">
 }
 
 function renderHome(){const bike=document.getElementById("bicycleGrid"),motor=document.getElementById("motorGrid");if(!bike||!motor)return;const draw=(q="")=>{const filtered=products.filter(p=>p.name.includes(q)||p.category.includes(q)||p.meta.includes(q));bike.innerHTML=filtered.filter(p=>p.group==="bicycle").map(card).join("")||'<div class="empty-state">محصولی پیدا نشد.</div>';motor.innerHTML=filtered.filter(p=>p.group==="motor").map(card).join("")||'<div class="empty-state">محصولی پیدا نشد.</div>'};draw();const input=document.getElementById("searchInput");if(input)input.addEventListener("input",()=>draw(input.value.trim()));}
-function renderProduct(){const root=document.getElementById("productDetail");if(!root)return;const id=new URLSearchParams(location.search).get("id");const p=products.find(x=>x.id===id);if(!p){root.innerHTML='<div class="empty-state">این محصول پیدا نشد. <a href="index.html">بازگشت به فروشگاه</a></div>';return}document.title=p.name+" | فروشگاه سعید نژاد";root.innerHTML=`<div class="detail-card"><div class="detail-image-wrap" id="zoomTrigger" title="برای بزرگ‌نمایی تصویر کلیک کنید"><img id="detailImage" src="${p.image}" alt="${p.name}" onerror="this.src='https://placehold.co/1000x800/f0f2f3/35434d?text=Product+Photo'"></div><div class="detail-content"><span class="detail-category">${p.category}</span><h1>${p.name}</h1><div class="detail-price">${p.priceLabel} <small>تومان</small></div><p class="detail-description">${p.description}</p><h2 class="spec-title">مشخصات محصول</h2><ul class="spec-list">${p.specs.map(s=>`<li><span>${s[0]}</span><strong>${s[1]}</strong></li>`).join("")}</ul><div class="detail-actions"><button class="add-button" id="addDetail">افزودن به سبد خرید</button></div></div></div><div class="zoom-overlay" id="zoomOverlay"><img src="${p.image}" alt="${p.name}"></div>`;document.getElementById("addDetail").addEventListener("click",()=>addToCart(p.id));const overlay=document.getElementById("zoomOverlay");document.getElementById("zoomTrigger").addEventListener("click",()=>overlay.classList.add("open"));overlay.addEventListener("click",()=>overlay.classList.remove("open"));}
+function renderHome(){
+ const bike=document.getElementById("bicycleGrid");
+ const motor=document.getElementById("motorGrid");
+
+ if(!bike||!motor)return;
+
+ const draw=(q="")=>{
+  const filtered=products.filter(p=>
+   p.name.includes(q)||p.category.includes(q)||p.meta.includes(q)
+  );
+
+  bike.innerHTML=filtered.filter(p=>p.group==="bicycle").map(card).join("")||'<div class="empty-state">محصولی پیدا نشد.</div>';
+
+  motor.innerHTML=filtered.filter(p=>p.group==="motor").map(card).join("")||'<div class="empty-state">محصولی پیدا نشد.</div>';
+ };
+
+ draw();
+
+ [bike,motor].forEach(grid=>{
+  grid.addEventListener("click",e=>{
+   const button=e.target.closest(".add-home-cart");
+   if(button)addToCart(button.dataset.id);
+  });
+ });
+
+ const input=document.getElementById("searchInput");
+ if(input)input.addEventListener("input",()=>draw(input.value.trim()));
+}
 async function shareWebsite(){
  if(location.protocol==="file:"){toast("برای دریافت لینک قابل ارسال، ابتدا سایت باید روی هاست منتشر شود.");return}
  const siteUrl=new URL("index.html",location.href).href;
