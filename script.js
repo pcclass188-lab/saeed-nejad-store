@@ -36,7 +36,6 @@ return `<article class="product-card">
 </article>`;
 }
 
-function renderHome(){const bike=document.getElementById("bicycleGrid"),motor=document.getElementById("motorGrid");if(!bike||!motor)return;const draw=(q="")=>{const filtered=products.filter(p=>p.name.includes(q)||p.category.includes(q)||p.meta.includes(q));bike.innerHTML=filtered.filter(p=>p.group==="bicycle").map(card).join("")||'<div class="empty-state">محصولی پیدا نشد.</div>';motor.innerHTML=filtered.filter(p=>p.group==="motor").map(card).join("")||'<div class="empty-state">محصولی پیدا نشد.</div>'};draw();[bike,motor].forEach(grid=>{
  grid.addEventListener("click",e=>{
   const button=e.target.closest(".add-home-cart");
   if(button){
