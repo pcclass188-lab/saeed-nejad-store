@@ -13,6 +13,7 @@ const products = [
 
 const fa = n => new Intl.NumberFormat("fa-IR").format(n);
 
+// پیام اطلاع‌رسانی
 function toast(message){
  const el=document.getElementById("toast");
  if(!el)return;
@@ -22,163 +23,52 @@ function toast(message){
  window.toastTimer=setTimeout(()=>el.classList.remove("show"),2400);
 }
 
+// دریافت سبد خرید
 function getCart(){
- try{return JSON.parse(localStorage.getItem("saeedNejadCart")||"[]")}
- catch{return []}
+ try{
+  return JSON.parse(localStorage.getItem("saeedNejadCart")||"[]");
+ }catch{
+  return [];
+ }
 }
 
+// ذخیره سبد خرید
 function saveCart(cart){
  localStorage.setItem("saeedNejadCart",JSON.stringify(cart));
  updateCartCount();
 }
 
+// به‌روزرسانی تعداد کنار آیکون سبد
 function updateCartCount(){
  const count=getCart().reduce((sum,item)=>sum+item.qty,0);
  const el=document.getElementById("cartCount");
  if(el)el.textContent=fa(count);
 }
 
+// افزودن محصول به سبد خرید
 function addToCart(id){
+ const product=products.find(p=>p.id===id);
+ if(!product)return;
+
  const cart=getCart();
  const found=cart.find(x=>x.id===id);
- if(found)found.qty++;
- else cart.push({id,qty:1});
+
+ if(found){
+  found.qty++;
+ }else{
+  cart.push({id,qty:1});
+ }
+
  saveCart(cart);
  toast("محصول به سبد خرید اضافه شد.");
 }
 
-
+// رفتن به صفحه سبد خرید
 function showCart(){
- const modal=document.createElement("div");
- modal.className="cart-modal";
-
- modal.innerHTML=`
- <div class="cart-box">
-  <div class="cart-header">
-   <h2>سبد خرید من</h2>
-   <button class="cart-close">×</button>
-  </div>
-  <div class="cart-products"></div>
-  <div class="cart-footer">
-   <div>مجموع خرید: <strong class="cart-total"></strong></div>
-   <button class="cart-close cart-finish">بستن سبد خرید</button>
-  </div>
- </div>`;
-
- if(!document.getElementById("cartModalStyle")){
-  const style=document.createElement("style");
-  style.id="cartModalStyle";
-  style.textContent=`
-   .cart-modal{
-    position:fixed;inset:0;background:#000b;z-index:9999;
-    display:flex;align-items:center;justify-content:center;padding:15px;
-   }
-   .cart-box{
-    background:#fff;color:#222;width:100%;max-width:650px;
-    max-height:85vh;overflow:auto;border-radius:14px;padding:20px;
-   }
-   .cart-header,.cart-footer{
-    display:flex;justify-content:space-between;align-items:center;
-    gap:10px;padding-bottom:15px;border-bottom:1px solid #ddd;
-   }
-   .cart-close{
-    border:0;background:#c00;color:white;padding:8px 14px;
-    border-radius:7px;cursor:pointer;font-size:20px;
-   }
-   .cart-item{
-    display:flex;align-items:center;gap:12px;
-    padding:15px 0;border-bottom:1px solid #eee;
-   }
-   .cart-item img{
-    width:85px;height:85px;object-fit:contain;border-radius:8px;
-   }
-   .cart-item-info{flex:1;min-width:0}
-   .cart-item-info h3{font-size:14px;margin:0 0 8px}
-   .cart-item-info p{color:#c00;margin:5px 0}
-   .cart-quantity{display:flex;align-items:center;gap:10px;margin-top:8px}
-   .cart-quantity button,.cart-remove{
-    border:0;background:#c00;color:white;border-radius:5px;
-    padding:5px 11px;cursor:pointer;
-   }
-   .cart-remove{background:#555}
-   .cart-footer{border-top:1px solid #ddd;border-bottom:0;padding-top:15px}
-   .cart-finish{font-size:14px}
-   .cart-empty{text-align:center;padding:35px}
-   @media(max-width:450px){
-    .cart-box{padding:12px}
-    .cart-item img{width:65px;height:65px}
-   }
-  `;
-  document.head.appendChild(style);
- }
-
- document.body.appendChild(modal);
-
- function drawCart(){
-  const cart=getCart();
-  const area=modal.querySelector(".cart-products");
-  let total=0;
-
-  if(!cart.length){
-   area.innerHTML='<div class="cart-empty">سبد خرید شما خالی است.</div>';
-  }else{
-   area.innerHTML=cart.map(item=>{
-    const p=products.find(x=>x.id===item.id);
-    if(!p)return "";
-    total+=p.price*item.qty;
-
-    return `
-     <div class="cart-item">
-      <img src="${p.image}" alt="${p.name}">
-      <div class="cart-item-info">
-       <h3>${p.name}</h3>
-       <p>${fa(p.price)} تومان</p>
-       <div class="cart-quantity">
-        <button data-action="plus" data-id="${p.id}">+</button>
-        <strong>${fa(item.qty)}</strong>
-        <button data-action="minus" data-id="${p.id}" ${item.qty===1?"disabled":""}>−</button>
-        <button class="cart-remove" data-action="remove" data-id="${p.id}">حذف</button>
-       </div>
-      </div>
-     </div>`;
-   }).join("");
-  }
-
-  modal.querySelector(".cart-total").textContent=fa(total)+" تومان";
-  updateCartCount();
- }
-
- modal.addEventListener("click",e=>{
-  if(e.target===modal||e.target.closest(".cart-close")){
-   modal.remove();
-   return;
-  }
-
-  const button=e.target.closest("[data-action]");
-  if(!button)return;
-
-  const id=button.dataset.id;
-  const action=button.dataset.action;
-  const cart=getCart();
-  const item=cart.find(x=>x.id===id);
-
-  if(!item)return;
-
-  if(action==="plus")item.qty++;
-  if(action==="minus"&&item.qty>1)item.qty--;
-  if(action==="remove"){
-   saveCart(cart.filter(x=>x.id!==id));
-  }else{
-   saveCart(cart);
-  }
-
-  drawCart();
- });
-
- drawCart();
+ location.href="cart.html";
 }
 
-
+// نمایش کارت محصول در صفحه اصلی
 function card(p){
  return `
  <article class="product-card">
@@ -199,9 +89,11 @@ function card(p){
  </article>`;
 }
 
+// نمایش محصولات صفحه اصلی
 function renderHome(){
  const bike=document.getElementById("bicycleGrid");
  const motor=document.getElementById("motorGrid");
+
  if(!bike||!motor)return;
 
  const draw=(q="")=>{
@@ -226,11 +118,13 @@ function renderHome(){
  });
 
  const input=document.getElementById("searchInput");
+
  if(input){
   input.addEventListener("input",()=>draw(input.value.trim()));
  }
 }
 
+// نمایش جزئیات محصول
 function renderProduct(){
  const root=document.getElementById("productDetail");
  if(!root)return;
@@ -271,10 +165,110 @@ function renderProduct(){
  document.getElementById("addDetail").addEventListener("click",()=>addToCart(p.id));
 
  const overlay=document.getElementById("zoomOverlay");
+
  document.getElementById("zoomTrigger").addEventListener("click",()=>overlay.classList.add("open"));
  overlay.addEventListener("click",()=>overlay.classList.remove("open"));
 }
 
+// نمایش محصولات داخل صفحه سبد خرید
+function renderCartPage(){
+ const area=document.getElementById("cartPageItems");
+ if(!area)return;
+
+ const cart=getCart();
+ let total=0;
+ let count=0;
+
+ const validCart=cart.filter(item=>
+  products.some(p=>p.id===item.id)
+ );
+
+ if(validCart.length!==cart.length){
+  saveCart(validCart);
+ }
+
+ if(!validCart.length){
+  area.innerHTML=`
+   <div class="empty-cart">
+    <strong>سبد خرید شما خالی است!</strong>
+    هنوز محصولی انتخاب نکرده‌اید.
+    <br><br>
+    <a class="back-store" href="index.html">رفتن به فروشگاه</a>
+   </div>`;
+ }else{
+  area.innerHTML=validCart.map(item=>{
+   const p=products.find(x=>x.id===item.id);
+
+   total+=p.price*item.qty;
+   count+=item.qty;
+
+   return `
+    <div class="cart-page-item">
+     <img src="${p.image}" alt="${p.name}">
+
+     <div class="cart-page-info">
+      <h3>${p.name}</h3>
+      <div class="cart-page-price">${fa(p.price)} تومان</div>
+
+      <div class="cart-page-controls">
+       <button type="button" data-action="plus" data-id="${p.id}">+</button>
+       <strong>${fa(item.qty)}</strong>
+       <button type="button" data-action="minus" data-id="${p.id}">−</button>
+       <button type="button" class="remove-item" data-action="remove" data-id="${p.id}">حذف</button>
+      </div>
+     </div>
+    </div>`;
+  }).join("");
+ }
+
+ document.getElementById("cartPageCount").textContent=fa(count);
+ document.getElementById("cartPageTotal").textContent=fa(total)+" تومان";
+
+ updateCartCount();
+}
+
+// کنترل دکمه‌های صفحه سبد خرید
+function setupCartPage(){
+ const area=document.getElementById("cartPageItems");
+ if(!area)return;
+
+ area.addEventListener("click",e=>{
+  const button=e.target.closest("[data-action]");
+  if(!button)return;
+
+  const id=button.dataset.id;
+  const action=button.dataset.action;
+  const cart=getCart();
+  const item=cart.find(x=>x.id===id);
+
+  if(!item)return;
+
+  if(action==="plus"){
+   item.qty++;
+  }
+
+  if(action==="minus"){
+   item.qty--;
+
+   if(item.qty<=0){
+    saveCart(cart.filter(x=>x.id!==id));
+    renderCartPage();
+    return;
+   }
+  }
+
+  if(action==="remove"){
+   saveCart(cart.filter(x=>x.id!==id));
+   renderCartPage();
+   return;
+  }
+
+  saveCart(cart);
+  renderCartPage();
+ });
+}
+
+// اشتراک‌گذاری لینک سایت
 async function shareWebsite(){
  if(location.protocol==="file:"){
   toast("برای دریافت لینک قابل ارسال، ابتدا سایت باید روی هاست منتشر شود.");
@@ -285,7 +279,10 @@ async function shareWebsite(){
 
  try{
   if(navigator.share){
-   await navigator.share({title:"فروشگاه سعید نژاد",url:siteUrl});
+   await navigator.share({
+    title:"فروشگاه سعید نژاد",
+    url:siteUrl
+   });
   }else if(navigator.clipboard){
    await navigator.clipboard.writeText(siteUrl);
    toast("لینک اصلی سایت کپی شد.");
@@ -293,18 +290,28 @@ async function shareWebsite(){
    toast("آدرس سایت: "+siteUrl);
   }
  }catch(e){
-  if(e.name!=="AbortError")toast("امکان اشتراک‌گذاری سایت فراهم نشد.");
+  if(e.name!=="AbortError"){
+   toast("امکان اشتراک‌گذاری سایت فراهم نشد.");
+  }
  }
 }
 
+// اجرای برنامه پس از بارگذاری صفحه
 document.addEventListener("DOMContentLoaded",()=>{
  updateCartCount();
+
  renderHome();
  renderProduct();
+ renderCartPage();
+ setupCartPage();
 
  const shareSite=document.getElementById("shareSite");
- if(shareSite)shareSite.addEventListener("click",shareWebsite);
+ if(shareSite){
+  shareSite.addEventListener("click",shareWebsite);
+ }
 
  const cartButton=document.getElementById("cartButton");
- if(cartButton)cartButton.addEventListener("click",showCart);
+ if(cartButton){
+  cartButton.addEventListener("click",showCart);
+ }
 });
