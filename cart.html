@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101820">
+  <title>سبد خرید | فروشگاه سعید نژاد</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      background: #f3f4f6;
+    }
+
+    .cart-page {
+      max-width: 1150px;
+      margin: 45px auto;
+      padding: 0 20px;
+    }
+
+    .cart-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .cart-title h1 {
+      font-size: 27px;
+      color: #101820;
+    }
+
+    .back-store {
+      background: #c62828;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 9px;
+      text-decoration: none;
+    }
+
+    .cart-layout {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .cart-list, .cart-summary {
+      background: white;
+      border-radius: 15px;
+      padding: 22px;
+      box-shadow: 0 4px 18px #0000000b;
+    }
+
+    .cart-list h2, .cart-summary h2 {
+      font-size: 19px;
+      margin-bottom: 20px;
+    }
+
+    .cart-page-item {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 18px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .cart-page-item img {
+      width: 115px;
+      height: 110px;
+      object-fit: contain;
+      background: #f7f7f7;
+      border-radius: 10px;
+    }
+
+    .cart-page-info {
+      flex: 1;
+    }
+
+    .cart-page-info h3 {
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .cart-page-price {
+      color: #c62828;
+      font-weight: bold;
+    }
+
+    .cart-page-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 13px;
+      flex-wrap: wrap;
+    }
+
+    .cart-page-controls button {
+      border: 0;
+      background: #c62828;
+      color: white;
+      padding: 7px 13px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .cart-page-controls .remove-item {
+      background: #555;
+    }
+
+    .cart-summary {
+      position: sticky;
+      top: 20px;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 17px 0;
+      color: #555;
+    }
+
+    .summary-total {
+      border-top: 1px solid #eee;
+      padding-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #c62828;
+    }
+
+    .empty-cart {
+      text-align: center;
+      padding: 55px 15px;
+      color: #777;
+    }
+
+    .empty-cart strong {
+      display: block;
+      font-size: 22px;
+      color: #222;
+      margin-bottom: 12px;
+    }
+
+    @media(max-width:750px) {
+      .cart-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .cart-summary {
+        position: static;
+      }
+
+      .cart-page-item {
+        gap: 10px;
+      }
+
+      .cart-page-item img {
+        width: 85px;
+        height: 85px;
+      }
+
+      .cart-title h1 {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="topbar">
+      <span>فروشگاه اینترنتی سعید نژاد</span>
+      <span>سبد خرید شما</span>
+    </div>
+
+    <div class="header-main container">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">SN</span>
+        <span>سعید نژاد<small>دوچرخه و لوازم موتور</small></span>
+      </a>
+
+      <a class="back-store" href="index.html">بازگشت به فروشگاه</a>
+    </div>
+  </header>
+
+  <main class="cart-page">
+
+    <div class="cart-title">
+      <h1>سبد خرید من 🛒</h1>
+      <a class="back-store" href="index.html">ادامه خرید</a>
+    </div>
+
+    <div class="cart-layout">
+
+      <section class="cart-list">
+        <h2>محصولات انتخاب‌شده</h2>
+        <div id="cartPageItems"></div>
+      </section>
+
+      <aside class="cart-summary">
+        <h2>خلاصه سفارش</h2>
+
+        <div class="summary-line">
+          <span>تعداد محصولات</span>
+          <strong id="cartPageCount">۰</strong>
+        </div>
+
+        <div class="summary-line summary-total">
+          <span>مجموع مبلغ</span>
+          <strong id="cartPageTotal">۰ تومان</strong>
+        </div>
+
+        <p style="font-size:12px;color:#888;margin-top:18px">
+          هزینه ارسال در صورت نیاز جداگانه محاسبه می‌شود.
+        </p>
+      </aside>
+
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
